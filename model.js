@@ -60,7 +60,7 @@ const desiredOmega=.55+1.0*(this.length-MIN_L)/(MAX_L-MIN_L);this.phaseU=clamp(3
   else{this.u=0;this.extensionRate=0;this.phaseU=0;this.disturb=0;this.coastStep(dt);if(this.state==='STOP / RECOVERY'&&this.sensor&&!this.coasting){this.hingeAngle=this.recoveryHingeStart*(1-smoothstep(clamp(this.elapsed/RECOVERY_SECONDS,0,1)));}}
   const currentTip=pos(this.phase,this.theta,this.length);this.tipSpeed=(flight||this.coasting||this.omega>.001)?Math.hypot(...currentTip.map((v,i)=>v-previousTip[i]))/dt:0;
   // Illustrative unloaded speed-to-voltage model with fixed 20-ohm electrical load.
-  // Not measured or predicted electrical performance. Energy is integrated over time.
+  // Integrate simulated gross power over time to estimate energy.
   this.voltage=2*Math.abs(this.omega)/(.9/1.1);
   this.current=this.voltage/20;this.power=this.voltage*this.current;
   const dE=this.power*dt;this.energy+=dE;this.lapEnergy+=dE;
